@@ -3,6 +3,9 @@ const usersCtrl = {};
 // Models
 const User = require('../models/User');
 
+// Helpers
+const text = require('../helpers/text');
+
 // Modules
 const passport = require("passport");
 
@@ -12,20 +15,25 @@ usersCtrl.renderSignUpForm = (req, res) => {
 
 usersCtrl.singup = async (req, res) => {
   let errors = [];
-  const { name, email, password, confirm_password } = req.body;
+  const body = req.body || {};
+  const name = text(body.name);
+  const email = text(body.email);
+  const password = text(body.password);
+  const confirm_password = text(body.confirm_password);
+  if (!name || !email) {
+    errors.push({ text: "Please write your name and email." });
+  }
   if (password != confirm_password) {
     errors.push({ text: "Passwords do not match." });
   }
-  if (password.length < 4) {
-    errors.push({ text: "Passwords must be at least 4 characters." });
+  if (password.length < 8) {
+    errors.push({ text: "Passwords must be at least 8 characters." });
   }
   if (errors.length > 0) {
     res.render("users/signup", {
       errors,
       name,
-      email,
-      password,
-      confirm_password
+      email
     });
   } else {
     // Look for email coincidence
@@ -54,10 +62,14 @@ usersCtrl.signin = passport.authenticate("local", {
     failureFlash: true
   });
 
-usersCtrl.logout = (req, res) => {
-  req.logout();
-  req.flash("success_msg", "You are logged out now.");
-  res.redirect("/users/signin");
+usersCtrl.logout = (req, res, next) => {
+  req.logout(err => {
+    if (err) {
+      return next(err);
+    }
+    req.flash("success_msg", "You are logged out now.");
+    res.redirect("/users/signin");
+  });
 };
 
 module.exports = usersCtrl;

@@ -1,0 +1,15 @@
+# Solo actualizaciones de seguridad, agrupadas en un único pull request.
+# El límite 0 desactiva los PR de versiones nuevas sin relación con la seguridad;
+# no afecta a los de seguridad.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
+    groups:
+      seguridad:
+        applies-to: security-updates
+        patterns:
+          - "*"

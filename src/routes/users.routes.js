@@ -8,15 +8,17 @@ const {
   logout
 } = require("../controllers/users.controller");
 
+const { signinLimiter, signupLimiter } = require("../middlewares/limiter");
+
 // Routes
 router.get("/users/signup", renderSignUpForm);
 
-router.post("/users/signup", singup);
+router.post("/users/signup", signupLimiter, singup);
 
 router.get("/users/signin", renderSigninForm);
 
-router.post("/users/signin", signin);
+router.post("/users/signin", signinLimiter, signin);
 
-router.get("/users/logout", logout);
+router.post("/users/logout", logout);
 
 module.exports = router;

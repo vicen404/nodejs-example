@@ -3,6 +3,7 @@ const router = express.Router();
 
 // Controller
 const {
+  checkNoteId,
   renderNoteForm,
   createNewNote,
   renderNotes,
@@ -23,11 +24,11 @@ router.post("/notes/new-note", isAuthenticated, createNewNote);
 router.get("/notes", isAuthenticated, renderNotes);
 
 // Edit Notes
-router.get("/notes/edit/:id", isAuthenticated, renderEditForm);
+router.get("/notes/edit/:id", isAuthenticated, checkNoteId, renderEditForm);
 
-router.put("/notes/edit-note/:id", isAuthenticated, updateNote);
+router.put("/notes/edit-note/:id", isAuthenticated, checkNoteId, updateNote);
 
 // Delete Notes
-router.delete("/notes/delete/:id", isAuthenticated, deleteNote);
+router.delete("/notes/delete/:id", isAuthenticated, checkNoteId, deleteNote);
 
 module.exports = router;
